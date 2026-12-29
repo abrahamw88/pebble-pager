@@ -8,6 +8,7 @@
 #include "config.h"
 
 void showWhite();   // output.h
+void wifiDhcp();    // wifi_manager.h
 
 const char* SETUP_SSID = "pebble-pager";
 const char* SETUP_PASS = "pebble-pager";   // placeholder; should become a per-device value
@@ -143,6 +144,7 @@ void handleSave() {
   String ssid = server.arg("ssid"), pass = server.arg("pass");
   if (ssid.length() == 0) { server.send(400, "text/plain", "Pick a network."); return; }
   saveNetwork(ssid, pass);
+  wifiDhcp();   // the fast join at the last wake fixed the IP settings of the network it was on
   WiFi.begin(ssid.c_str(), pass.c_str());
   for (unsigned long t0 = millis(); WiFi.status() != WL_CONNECTED && millis() - t0 < PORTAL_JOIN_TIMEOUT_MS;) delay(250);
   joinedViaPortal = WiFi.status() == WL_CONNECTED;

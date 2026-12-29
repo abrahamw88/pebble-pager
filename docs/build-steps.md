@@ -196,7 +196,7 @@ Then work through this list with both boards running the firmware. Each line com
 - With nothing waiting, a single short tap on button 1 sends a one-press message, and a tap with a message waiting only plays it.
 - Tap button 2: the ring shows the battery level for 2 s, then the Wi-Fi signal in blue.
 - Hold button 2 for 5 s and release: the ring fills purple, the `pebble-pager` network appears, the ring stays purple while the setup page is open, and a new network can be added from the phone.
-- Hold button 2 for 10 s: after full purple the ring turns red and counts down to dark. Release and the device turns off. Press button 1: nothing happens. Tap button 2: nothing visible, and the device goes back to sleep. Hold button 2: the ring fills green, and at 5 s the device turns on.
+- Hold button 2 for 10 s: after full purple the ring turns red and counts down to dark. Release and the device turns off (let go during the red and it does not: the ring goes purple, with the setup page open). Press button 1: nothing happens. Tap button 2: nothing visible, and the device goes back to sleep. Hold button 2: the ring fills green, and at 5 s the device turns on; let go, and two cyan dots circle while it joins Wi-Fi.
 - Turn off A's Wi-Fi and record a message: A shows two red pulses with a short buzz. Turn the Wi-Fi back on: the queued message goes out.
 - Switch B off (button 2, 10 s) and send from A: A's dim green fill goes round for 27 s from the end of the recording, and the two red pulses come 23 s after the post (a little before the fill ends) with a short buzz, because no receipt came.
 - Send from the iPhone Shortcut to each device's topic: each one plays the pattern.

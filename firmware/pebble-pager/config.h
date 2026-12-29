@@ -53,7 +53,7 @@ const unsigned long CONVERSATION_S = 120;        // a conversation: this long af
 const unsigned long PLAY_GAP_MS = 100;           // pause after a message has played, before the next one
 const float COMET_SETTLED = 0.25f;               // the next message starts when the last one has faded to this brightness, not to black
 const unsigned long HOLD_SHOW_MS = 400;          // button 2 held this long: the ring starts to show the hold (a tap shows nothing)
-const unsigned long SETUP_SHOWN_MS = 800;        // at 5 s the ring stays full purple this long before the red count-down to "off" begins
+const unsigned long SETUP_SHOWN_MS = 1500;       // at 5 s the ring stays full purple this long before the red count-down to "off" begins
 const float SETUP_LEVEL = 1.6f;                  // brightness of the purple ring, holding for setup and while the page is open. Blue looks dimmer
                                                  // than the other colors at the same power, so the purple is lit higher than the other meters (1) to match them
 const int MOTOR_COMET = 72;                      // of 255: how hard the motor runs with the comet. Low on purpose; too low and it will not start turning

@@ -201,9 +201,12 @@ void onInput(int event) {
       break;
     }
     case EV_BATTERY: batteryTap(); break;
+    case EV_OFF_SHORT:   // let go before the ring was dark: not off. An open setup page stays open, and shows it
+      if (portalOn) break;
+      // fall through
     case EV_SETUP:   // the same hold opens the setup page and closes it
       showSetup(!portalOn);
-      if (portalOn) stopPortal();
+      if (portalOn) { stopPortal(); wifiListChanged(); }   // networks may have been deleted
       else { wifiPause(); startPortal(); }
       break;
     case EV_OFF:   // sleep with no timer: only a long hold of button 2 brings it back
@@ -249,7 +252,7 @@ void setup() {
   batteryBegin();   // before the radio starts
   outputBegin();
   remindDue = wakeReason == WAKE_TIMER;
-  starting = wakeReason == WAKE_COLD && savedCount() > 0;
+  starting = (wakeReason == WAKE_COLD || powerWasOff) && savedCount() > 0;
   unsigned long setupMs = millis();
   if (wakeReason == WAKE_COLD) {
     sayf("\n== Pebble v%d ==\n", FW_VERSION);
@@ -282,7 +285,7 @@ void loop() {
 
   bool wasPortal = portalOn;
   if (portalTick()) wifiAdopt();                       // a network was joined through the setup page
-  else if (wasPortal && !portalOn) wifiListChanged();  // closed without a join: networks may have been deleted
+  else if (wasPortal && !portalOn) wifiListChanged();  // it timed out: networks may have been deleted
   wifiTick();
 
   if (wifiJustConnected()) {

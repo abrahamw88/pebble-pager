@@ -235,7 +235,7 @@ void outputTick(bool working) {
   if (outWhiteUntil && (long)(outWhiteUntil - millis()) <= 0) outWhiteUntil = 0;
   bool white = outWhiteUntil != 0;
   if (held >= OFF_HOLD_MS) ringMeterStop();
-  else if (held >= redFrom) ringMeter(RGB_OFF, RING_PIXELS * (float)(OFF_HOLD_MS - held) / (OFF_HOLD_MS - redFrom), 1);
+  else if (held >= redFrom) ringMeter(RGB_OFF, 1 + (RING_PIXELS - 1) * (float)(OFF_HOLD_MS - held) / (OFF_HOLD_MS - redFrom), 1);   // one whole pixel to the end: dark means off
   else if (held >= SETUP_HOLD_MS) ringMeter(RGB_SETUP, RING_PIXELS, SETUP_LEVEL);
   else if (held >= HOLD_SHOW_MS) ringMeter(RGB_SETUP, RING_PIXELS * (float)held / SETUP_HOLD_MS, SETUP_LEVEL);
   else if (white && !gauge) ringMeter(RGB_WHITE, RING_PIXELS, 1);

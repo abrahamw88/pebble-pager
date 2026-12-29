@@ -2,6 +2,8 @@
 // second plays them all and then starts a fresh recording. With none waiting, any press, short or long, is the first
 // press of a message, and the message is sent 0.5 s after the last press. Button 2 (small): a tap shows the battery,
 // then the Wi-Fi signal, a 5 s hold opens or closes the setup page, a 10 s hold turns the device off; holds act on release.
+// Let go during the red count-down, short of "off", and the setup page is open, whether it was before or not: the ring is
+// purple, so a hold that fell short never leaves a dark ring that looks switched off.
 //
 // Every press and release is caught by an interrupt and stamped with the time, so press lengths stay exact even
 // while loop() is busy with a network request. All the logic works from those stamps.
@@ -10,7 +12,7 @@
 #include "config.h"
 #include "pulse.h"
 
-enum { EV_NONE, EV_PLAY, EV_PRESS_PLAY, EV_RECORD_START, EV_RECORD_DONE, EV_RECORD_CANCEL, EV_BATTERY, EV_SETUP, EV_OFF };
+enum { EV_NONE, EV_PLAY, EV_PRESS_PLAY, EV_RECORD_START, EV_RECORD_DONE, EV_RECORD_CANCEL, EV_BATTERY, EV_SETUP, EV_OFF_SHORT, EV_OFF };
 // EV_PRESS_PLAY: button 1 has been down for MIN_PRESS_MS while unread messages are waiting (inputPlayOnPress): play the
 // oldest at once, without waiting for the release. The same press then still means what it always did: a tap is over (it already
 // played), and a hold plays the rest and starts a fresh recording.
@@ -149,7 +151,7 @@ int onEdge(const Edge& e) {
   if (e.button == 1) {   // button 2 acts on release, by how long it was held
     holdTold = EV_NONE;
     if (e.down) return EV_NONE;
-    return held >= OFF_HOLD_MS ? EV_OFF : held >= SETUP_HOLD_MS ? EV_SETUP : EV_BATTERY;
+    return held >= OFF_HOLD_MS ? EV_OFF : held >= SETUP_HOLD_MS + SETUP_SHOWN_MS ? EV_OFF_SHORT : held >= SETUP_HOLD_MS ? EV_SETUP : EV_BATTERY;
   }
 
   if (recQuietUntil && (long)(e.at - recQuietUntil) < 0) return EV_NONE;
