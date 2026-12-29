@@ -3,7 +3,7 @@
 // show the same thing. docs/ring-engine.js is a line-for-line JavaScript copy of this file for the browser pages;
 // keep the two in step (the parity check in AGENTS.md compares their output).
 //
-// The comet: a head in the sender's color with a tail that melts into white, gliding round the ring between
+// The comet: a head in the sender's color with a tail that keeps it for two thirds, then melts into white, gliding round the ring between
 // pixels. A press fades it in while the head leaps a little ahead and springs back, stretching the tail; it orbits
 // while the button is held, picking up speed; a release makes it recoil, coast and fade out towards white. The
 // brightness itself only fades smoothly: the playfulness is all in the motion. It carries on from where it stopped.
@@ -36,6 +36,7 @@ struct RingTuning {
   float stretch = 1.0f;      // how much the tail stretches with a leap and squashes with a recoil
   float pastel = 0.2f;       // how much of the color's own white stays in the head (0 = pure hue, 1 = the full pastel)
   float whiteGain = 1.0f;    // how bright the white tail is next to the colored head
+  float whiteFrom = 0.5f, whiteTo = 0.9f;   // where along the tail (0 head, 1 end) the color turns to white: about two thirds color, the last third white
   float peak = 1.4f;         // brightness; above 1 the head is already at full, so more of the comet reaches full
   float budgetMa = 180.0f;   // the ring may draw at most this; a frame over it is dimmed as a whole
   float meter = 0.6f;        // brightness of the meter, which can light the whole ring, next to the comet
@@ -248,7 +249,7 @@ float ringRender(uint8_t out[RING_PIXELS][4]) {
     else if (behind <= tail) {
       float along = behind / tail;                                   // 0 at the head, 1 at the tail's end
       bright = powf(1 - along, ringTune.tailPower);
-      white = ringSmooth(0.12f, 0.7f, along);                        // color at the head, white down the tail
+      white = ringSmooth(ringTune.whiteFrom, ringTune.whiteTo, along);   // color from the head for about two thirds, then white
     }
     white += (1 - white) * fading * 0.85f;                           // the whole comet pales as it fades
     bright *= level * ringTune.peak;

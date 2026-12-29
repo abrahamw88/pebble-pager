@@ -6,7 +6,7 @@ const RING_STEP_S = RING_STEP_MS / 1000;
 
 const ringTune = {
   speed: 0.9, accel: 0.2, maxSpeed: 1.9, tail: 5.5, tailPower: 1.0, attackHz: 2.6, releaseHz: 1.5,
-  leap: 1.2, recoil: 1.0, bounceHz: 3.0, bounceDamp: 0.35, stretch: 1.0, pastel: 0.2, whiteGain: 1.0, peak: 1.4, budgetMa: 180.0, meter: 0.6, connect: 0.3, connectFade: 0.12, fail: 0.55
+  leap: 1.2, recoil: 1.0, bounceHz: 3.0, bounceDamp: 0.35, stretch: 1.0, pastel: 0.2, whiteGain: 1.0, whiteFrom: 0.5, whiteTo: 0.9, peak: 1.4, budgetMa: 180.0, meter: 0.6, connect: 0.3, connectFade: 0.12, fail: 0.55
 };
 
 const ring = {
@@ -171,7 +171,7 @@ function ringRender(out) {
     else if (behind <= tail) {
       const along = behind / tail;
       bright = Math.pow(1 - along, ringTune.tailPower);
-      white = ringSmooth(0.12, 0.7, along);
+      white = ringSmooth(ringTune.whiteFrom, ringTune.whiteTo, along);
     }
     white += (1 - white) * fading * 0.85;
     bright *= level * ringTune.peak;
